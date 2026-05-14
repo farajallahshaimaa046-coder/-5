@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>تطبيق الملاحظات - مشروع التخرج</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📝 دفتر الملاحظات</h1>
+
+    <div class="top-bar">
+        <button onclick="toggleTheme()" class="main-btn">🌙 الوضع الداكن</button>
+        <button onclick="toggleLanguage()" class="main-btn" id="langBtn">English</button>
+    </div>
+
+    <input type="text" id="newTitle" placeholder="عنوان الملاحظة">
+
+    <textarea id="newContent" placeholder="اكتب ملاحظتك هنا..."></textarea>
+
+    <div id="wordCountLive" style="font-size:13px; color:#ff6900; font-weight:500;">📊 عدد الكلمات: 0</div>
+
+    <br>
+
+    <select id="newCategory">
+        <option value="المهام">✅ المهام</option>
+        <option value="الدراسة">📚 الدراسة</option>
+        <option value="العمل">💼 العمل</option>
+    </select>
+
+    <div class="color-picker">
+        <div class="color-circle active" style="background:#ffffff" onclick="pickColor(this,'#ffffff')"></div>
+        <div class="color-circle" style="background:#ffeaa7" onclick="pickColor(this,'#ffeaa7')"></div>
+        <div class="color-circle" style="background:#a29bfe" onclick="pickColor(this,'#a29bfe')"></div>
+        <div class="color-circle" style="background:#81ecec" onclick="pickColor(this,'#81ecec')"></div>
+        <div class="color-circle" style="background:#fab1a0" onclick="pickColor(this,'#fab1a0')"></div>
+        <div class="color-circle" style="background:#fd79a8" onclick="pickColor(this,'#fd79a8')"></div>
+        <div class="color-circle" style="background:#55efc4" onclick="pickColor(this,'#55efc4')"></div>
+    </div>
+
+    <button onclick="handleNoteAction()" class="main-btn" id="addBtn" style="width:100%;">✨ إضافة ملاحظة</button>
+
+    <br><br>
+
+    <input type="text" id="search" placeholder="🔍 بحث في الملاحظات..." onkeyup="searchNotes()">
+
+    <div class="stats">
+        <div class="stat-box" onclick="filterByCategory('all')" id="filterAll">
+            📋 كل الملاحظات
+            <br>
+            <b id="allCount">0</b>
+        </div>
+        <div class="stat-box" onclick="filterByCategory('المهام')" id="filterTasks">
+            ✅ المهام
+            <br>
+            <b id="taskCount">0</b>
+        </div>
+        <div class="stat-box" onclick="filterByCategory('الدراسة')" id="filterStudy">
+            📚 الدراسة
+            <br>
+            <b id="studyCount">0</b>
+        </div>
+        <div class="stat-box" onclick="filterByCategory('العمل')" id="filterWork">
+            💼 العمل
+            <br>
+            <b id="workCount">0</b>
+        </div>
+        <div class="stat-box">
+            📝 إجمالي الكلمات
+            <br>
+            <b id="totalWordsCount">0</b>
+        </div>
+    </div>
+
+    <div id="favoritesSection" style="display:none;">
+        <h2>⭐ ملاحظاتي المفضلة</h2>
+        <div class="notes-grid" id="favoritesContainer"></div>
+    </div>
+
+    <h2>📋 جميع الملاحظات</h2>
+    <div class="notes-grid" id="notesContainer"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
